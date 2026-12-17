@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+message VerificationRequest {
+  bytes nonce = 1;
+  string landing_token = 2;
+  string site_key = 3;
+  string action = 4;
+  RecaptchaSignals signals = 8;
+}
+
+message RecaptchaSignals {
+  string uuid = 1;
+  Field7Telemetry field7 = 7;
+  bytes field10 = 10;
+}
+
+message Field7Telemetry {
+  Field7Bundle bundle = 2;
+  bytes metadata = 3;
+}
+
+message Field7Bundle {
+  repeated Field7Record records = 1;
+  string uuid = 2;
+}
+
+message Field7Record {
+  int32 record_type = 4;
+  bytes payload = 6;
+  bytes alternate_payload = 7;
+  bytes sample_code = 8;
+}
