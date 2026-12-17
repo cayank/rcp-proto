@@ -59,6 +59,6 @@ export const extractTelemetryBytes = async (inputPath: string) => {
 
 if (import.meta.main) {
   const inputPath = Bun.argv[2];
-  if (!inputPath) throw new Error("input file is missing, ${USAGE_MESSAGE}");
+  if (!inputPath) throw new Error(`input file is missing, ${USAGE_MESSAGE}`);
   await extractTelemetryBytes(inputPath);
 }
